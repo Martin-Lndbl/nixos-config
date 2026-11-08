@@ -68,11 +68,7 @@
       # Headless remote: just the one host file, which pulls in the shared base.
       mkHeadless = file: mkHome { modules = [ file ]; };
 
-      # TUM DOS cluster nodes. Every node runs the very same home, differing
-      # only in architecture. Nothing generated is allowed into the shared NFS
-      # $HOME, which is what lets all of these generations be valid at the same
-      # time -- see hm/users/mrtn/dos-cluster.nix.
-      dosCluster = {
+      docsCluster = {
         irene = "x86_64-linux";
         eliza = "aarch64-linux";
         steve = "x86_64-linux";
@@ -82,7 +78,7 @@
         hostname: system:
         lib.nameValuePair "mrtn@${hostname}" (mkHome {
           inherit system;
-          modules = [ ./hm/users/mrtn/dos-cluster.nix ];
+          modules = [ ./hm/users/mrtn/docs-cluster.nix ];
         });
     in
     {
@@ -118,6 +114,6 @@
           modules = [ ./hm/users/mrtn/eos.nix ];
         };
       }
-      // lib.mapAttrs' mkCluster dosCluster;
+      // lib.mapAttrs' mkCluster docsCluster;
     };
 }
