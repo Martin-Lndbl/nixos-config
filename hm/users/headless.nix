@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   imports = [
     ../common.nix
@@ -6,7 +11,11 @@
     ../programs/nvim
   ];
 
-  # mkDefault so a non-mrtn host (aws) can just set its own.
+  home.packages = with pkgs; [
+    mdcat
+    btop
+  ];
+
   home.username = lib.mkDefault "mrtn";
   home.homeDirectory = lib.mkDefault "/home/${config.home.username}";
   home.stateVersion = "25.11";
