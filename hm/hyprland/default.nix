@@ -7,19 +7,19 @@
   imports = [
     ./hyprland.nix
     ./caelestia.nix
-    ./grimblast.nix
     ./border-colour.nix
   ];
 
   home.packages = with pkgs; [
     wl-clipboard
     gpu-screen-recorder
+    grimblast
   ];
   home.pointerCursor.enable = true;
 
   programs.bash.bashrcExtra = ''
     ccat() {
-      cat "$1" | wl-copy
+      wl-copy < "$1"
     }
   '';
   programs.bash.shellAliases = {
@@ -31,6 +31,7 @@
     MOZ_ENABLE_WAYLAND = "1";
     QT_QPA_PLATFORM = "wayland";
     QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
+    GRIM_DEFAULT_DIR = config.xdg.userDirs.extraConfig.SCREENSHOTS;
     # SDL_VIDEODRIVER is deliberately not set. Current SDL already selects the
     # wayland backend on its own whenever WAYLAND_DISPLAY is set, so pinning it
     # buys nothing here, and steam.sh rewrites a bare "wayland" to "wayland,x11"

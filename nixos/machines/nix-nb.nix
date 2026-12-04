@@ -71,7 +71,7 @@ in
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
   hardware.bluetooth.enable = true;
-  hardware.bluetooth.powerOnBoot = true;
+  hardware.bluetooth.powerOnBoot = false;
   services.upower.enable = true;
 
   hardware.graphics.extraPackages = with pkgs; [
@@ -88,6 +88,7 @@ in
     options iwlwifi power_save=1 uapsd_disable=1
   '';
   services.thermald.enable = true;
+  services.power-profiles-daemon.enable = true;
 
   services.pipewire.wireplumber.extraConfig."51-audio-devices" = {
     "monitor.alsa.rules" = [

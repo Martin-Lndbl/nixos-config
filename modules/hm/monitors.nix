@@ -2,24 +2,30 @@
 
 let
   inherit (lib) mkOption types;
-  monitor =
+  monitors =
     side:
     mkOption {
-      description = "ID of ${side} monitor";
-      type = types.str;
-      default = "";
+      description = "IDs of the ${side} monitors";
+      type = types.listOf types.str;
+      default = [ ];
     };
 in
 {
   options.monitors = {
-    center = monitor "center";
-    right = monitor "right";
-    tv = monitor "TV";
-  };
-
-  options.workspaces = mkOption {
-    description = "Workspace definition";
-    type = types.listOf types.str;
-    default = map toString (lib.range 1 9);
+    center = monitors "center";
+    left = monitors "left";
+    right = monitors "right";
+    above = monitors "above";
+    below = monitors "below";
+    mirror = mkOption {
+      description = "IDs of monitors mirroring the center screen";
+      type = types.listOf types.str;
+      default = [ ];
+    };
+    tv = mkOption {
+      description = "ID of the TV";
+      type = types.str;
+      default = "";
+    };
   };
 }

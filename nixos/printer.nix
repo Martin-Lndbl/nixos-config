@@ -20,6 +20,13 @@ in
       deviceUri = "dnssd://Samsung%20CLX-3170%20Series%20(Farblaser)._printer._tcp.local/";
       model = "samsung/CLX-3170.ppd";
     }
+    {
+      # driverless; a generic Epson PPD makes it print blank pages
+      name = "EPSON_ET_5850_Series";
+      description = "EPSON ET-5850";
+      deviceUri = "dnssd://EPSON%20ET-5850%20Series._ipp._tcp.local/?uuid=cfe92100-67c4-11d4-a45f-dccd2f808445";
+      model = "everywhere";
+    }
   ];
   hardware.printers.ensureDefaultPrinter = "Samsung_CLX-3170";
   services.avahi = {
