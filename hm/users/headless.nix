@@ -8,6 +8,7 @@
   imports = [
     ../common.nix
     ../programs/bash.nix
+    ../programs/git.nix
     ../programs/nvim
   ];
 
